@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Animator))]
 public class Personnage : MonoBehaviour
 {
-
+    private Rigidbody rb;
     private Animator personnageAnim;
     private Vector2 controleDeplacement;
     private float controleRotation;
@@ -34,6 +34,7 @@ public class Personnage : MonoBehaviour
         etatSuivant = new EtatAttente();
         personnageAnim = GetComponent<Animator>();
         vie = VieMax;
+        rb = GetComponent<Rigidbody>();
     }
     /// <summary>
     /// code provenant du projet Demo-rpg de Automne 2025
@@ -64,7 +65,7 @@ public class Personnage : MonoBehaviour
 
         enRotation = !Mathf.Approximately(controleRotation, 0.0f);
     }
-    void Update()
+    void FixedUpdate()
     {
         if (etatPrecedent != etatSuivant)
         {
@@ -106,17 +107,20 @@ public class Personnage : MonoBehaviour
     /// </summary>
     public void Deplacer()
     {
-        Vector3 deplacement = controleDeplacement.y * transform.forward +
+        Vector3 direction = controleDeplacement.y * transform.forward +
             controleDeplacement.x * transform.right;
 
-      
-        deplacement = vitesse * Time.deltaTime * deplacement.normalized;
-        //Debug.Log($"ctrl={controleDeplacement} | dep={deplacement}");
-        transform.position += deplacement;
 
-      
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            Vector3 nouvellePos = rb.position + direction.normalized * vitesse * Time.fixedDeltaTime;
+            rb.MovePosition(nouvellePos);
+        }
 
-        Quaternion rotation = Quaternion.Euler(0.0f, controleRotation * Time.deltaTime * vitesseRotation, 0.0f);
-        transform.rotation *= rotation;
+        if (!Mathf.Approximately(controleRotation, 0.0f))
+        {
+            Quaternion deltaRot = Quaternion.Euler(0.0f, controleRotation * vitesseRotation * Time.fixedDeltaTime, 0.0f);
+            rb.MoveRotation(rb.rotation * deltaRot);
+        }
     }
 }
