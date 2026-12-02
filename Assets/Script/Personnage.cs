@@ -25,11 +25,15 @@ public class Personnage : MonoBehaviour
 
     private EtatPersonnage etatPrecedent;
     private EtatPersonnage etatSuivant;
+    [SerializeField,Tooltip("le nombre de vie du personnage")]
+    private float VieMax;
+    private float vie;
 
     private void Awake()
     {
         etatSuivant = new EtatAttente();
         personnageAnim = GetComponent<Animator>();
+        vie = VieMax;
     }
     /// <summary>
     /// code provenant du projet Demo-rpg de Automne 2025

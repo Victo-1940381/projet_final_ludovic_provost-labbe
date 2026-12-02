@@ -20,5 +20,13 @@ public class ControleurJeu : MonoBehaviour
         NomJoueur = DonneeDeJeu.InstanceData.NomJoueur;
         //Debug.Log($"nom du joueur (controleurJeu) {NomJoueur}");
     }
+    public void PauserJeu()
+    {
+        Time.timeScale = 0.0f;
+    }
+    public void ReprendreJeu()
+    {
+        Time.timeScale = 1.0f;
+    }
 
 }
