@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Animator))]
 public class Porte : MonoBehaviour
 {
     [SerializeField,Tooltip("animator de la porte")]
@@ -8,6 +9,7 @@ public class Porte : MonoBehaviour
     private bool estOuverteAuDepart;
     private string triggerOuvrir = "Ouvrir";
     private string triggerFermer = "Fermer";
+    private string BoolEnnemiMort = "EnnemiMort";
     public bool EstOuvert { get; private set; }
     private EtatPorte etatPrecedent;
     private EtatPorte etatSuivant;
@@ -31,4 +33,21 @@ public class Porte : MonoBehaviour
             etatPrecedent.SortirEtat(this);
         }
     }
+    public void EnnemiMort()
+    {
+        animPorte.SetBool(BoolEnnemiMort, true);
+    }
+    public void FermerPorte()
+    {
+        animPorte.ResetTrigger(triggerOuvrir);
+        EstOuvert = false;
+        animPorte.SetTrigger(triggerFermer);
+    }
+    public void OuvrirPorte()
+    {
+        animPorte.ResetTrigger(triggerFermer);
+        EstOuvert = true;
+        animPorte.SetTrigger(triggerOuvrir);
+    }
+
 }
