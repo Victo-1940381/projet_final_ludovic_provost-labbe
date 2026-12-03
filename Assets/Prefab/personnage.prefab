@@ -698,6 +698,7 @@ GameObject:
   - component: {fileID: 203674824172665216}
   - component: {fileID: 5763320883221820722}
   - component: {fileID: 8826949542248461616}
+  - component: {fileID: 8228182873654337715}
   m_Layer: 0
   m_Name: personnage
   m_TagString: Untagged
@@ -739,7 +740,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: 8bbea0f6ae7033f48bcfbe44790b33d5, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -767,10 +768,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.18263125
-  m_Height: 1.5359877
+  m_Radius: 0.3501904
+  m_Height: 1.5553547
   m_Direction: 1
-  m_Center: {x: 0, y: 0.73200613, z: 0.04659295}
+  m_Center: {x: 0.063541204, y: 0.7143689, z: 0.024546385}
 --- !u!54 &203674824172665216
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -779,7 +780,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2896541809828899386}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 3
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -796,7 +797,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 116
+  m_Constraints: 112
   m_CollisionDetection: 1
 --- !u!114 &5763320883221820722
 MonoBehaviour:
@@ -811,9 +812,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Personnage
   vitesseRotation: 135
-  vitesse: 5
+  vitesse: 10
   TempsAttaque: 1
-  VieMax: 0
+  VieMax: 20
 --- !u!82 &8826949542248461616
 AudioSource:
   m_ObjectHideFlags: 0
@@ -826,7 +827,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -911,6 +912,26 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &8228182873654337715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2896541809828899386}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1 &2909774619686108389
 GameObject:
   m_ObjectHideFlags: 0
@@ -1977,7 +1998,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.23151968, y: 0.9871713, z: 0.04919347}
   m_Center: {x: -0.005306693, y: 0.71781844, z: 0.01996712}
