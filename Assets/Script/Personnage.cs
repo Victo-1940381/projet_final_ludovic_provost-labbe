@@ -79,14 +79,14 @@ public class Personnage : MonoBehaviour
             etatPrecedent.SortirEtat(this);
         }
     }
-    private void OnCollisionEnter(Collision other)
-    {
-        if(other.gameObject.tag != "sol")
-        {
-            Debug.Log("Collision avec : " + other.gameObject.name);
-        }
+    //private void OnCollisionEnter(Collision other)
+    //{
+    //    if(other.gameObject.tag != "sol")
+    //    {
+    //        Debug.Log("Collision avec : " + other.gameObject.name);
+    //    }
        
-    }
+    //}
     public void OnAttaque(InputAction.CallbackContext context)
     {
         //Debug.Log("entrer de la methode on attaque");
@@ -109,10 +109,7 @@ public class Personnage : MonoBehaviour
         yield return new WaitForSeconds(TempsAttaque);
         AttaqueEnCours = false;
     }
-    /// <summary>
-    /// code provenant du projet Demo-rpg de Automne 2025
-    /// https://github.com/Cours-Alexandre-Ouellet/demo-rpg
-    /// </summary>
+   
     public void Deplacer()
     {
         Vector3 direction = rb.rotation * new Vector3(controleDeplacement.x, 0.0f, controleDeplacement.y);

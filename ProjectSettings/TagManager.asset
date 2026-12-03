@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - sol
+  - PorteZone1
+  - PorteZone3
+  - PortePrison
   layers:
   - Default
   - TransparentFX

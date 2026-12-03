@@ -11,16 +11,16 @@ NavMeshProjectSettings:
     cost: 1
   - name: Jump
     cost: 2
-  - name: 
-    cost: 1
-  - name: 
-    cost: 1
-  - name: 
-    cost: 1
-  - name: 
-    cost: 1
-  - name: 
-    cost: 1
+  - name: prison
+    cost: 99
+  - name: couloir1
+    cost: 99
+  - name: spawn
+    cost: 99
+  - name: couloir2
+    cost: 99
+  - name: couloir3
+    cost: 99
   - name: 
     cost: 1
   - name: 
@@ -74,8 +74,8 @@ NavMeshProjectSettings:
   - serializedVersion: 3
     agentTypeID: 0
     agentRadius: 0.4
-    agentHeight: 1.8
-    agentSlope: 45
+    agentHeight: 2
+    agentSlope: 0
     agentClimb: 0.001
     ledgeDropHeight: 0
     maxJumpAcrossDistance: 0
