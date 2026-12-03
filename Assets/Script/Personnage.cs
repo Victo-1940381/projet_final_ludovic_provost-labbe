@@ -79,6 +79,14 @@ public class Personnage : MonoBehaviour
             etatPrecedent.SortirEtat(this);
         }
     }
+    private void OnCollisionEnter(Collision other)
+    {
+        if(other.gameObject.tag != "sol")
+        {
+            Debug.Log("Collision avec : " + other.gameObject.name);
+        }
+       
+    }
     public void OnAttaque(InputAction.CallbackContext context)
     {
         //Debug.Log("entrer de la methode on attaque");
@@ -107,8 +115,7 @@ public class Personnage : MonoBehaviour
     /// </summary>
     public void Deplacer()
     {
-        Vector3 direction = controleDeplacement.y * transform.forward +
-            controleDeplacement.x * transform.right;
+        Vector3 direction = rb.rotation * new Vector3(controleDeplacement.x, 0.0f, controleDeplacement.y);
 
 
         if (direction.sqrMagnitude > 0.001f)
