@@ -10,14 +10,18 @@ public class Porte : MonoBehaviour
     private string triggerOuvrir = "Ouvrir";
     private string triggerFermer = "Fermer";
     private string BoolEnnemiMort = "EnnemiMort";
+    [field:SerializeField]
     public bool EstOuvert { get; private set; }
     private EtatPorte etatPrecedent;
     private EtatPorte etatSuivant;
+    public bool ennemiMort {  get; private set; }
 
     private void Awake()
     {
+        ennemiMort=false;
         EstOuvert = estOuverteAuDepart;
         etatSuivant = EstOuvert ? new EtatPorteOuverte() : new EtatPorteFermee();
+        etatPrecedent = etatSuivant;
     }
     private void FixedUpdate()
     {
@@ -33,20 +37,33 @@ public class Porte : MonoBehaviour
             etatPrecedent.SortirEtat(this);
         }
     }
+    public void DemanderFermeture()
+    {
+        EstOuvert = false;
+    }
+    public void DemanderOuverture()
+    {
+        EstOuvert = true;
+    }
     public void EnnemiMort()
     {
+        ennemiMort=true;
         animPorte.SetBool(BoolEnnemiMort, true);
     }
     public void FermerPorte()
     {
         animPorte.ResetTrigger(triggerOuvrir);
-        EstOuvert = false;
+        
         animPorte.SetTrigger(triggerFermer);
     }
     public void OuvrirPorte()
     {
+        if (!ennemiMort)
+        {
+            return;
+        }
         animPorte.ResetTrigger(triggerFermer);
-        EstOuvert = true;
+        //Debug.Log("ouverture de la porte");
         animPorte.SetTrigger(triggerOuvrir);
     }
 
