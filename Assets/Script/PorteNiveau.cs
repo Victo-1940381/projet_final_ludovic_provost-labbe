@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(Animator))]
 public class Porte : MonoBehaviour
@@ -15,7 +16,10 @@ public class Porte : MonoBehaviour
     private EtatPorte etatPrecedent;
     private EtatPorte etatSuivant;
     public bool ennemiMort {  get; private set; }
-
+    [SerializeField]
+    private UnityEvent PorteOuverte;
+    [SerializeField]
+    private UnityEvent PorteFermer;
     private void Awake()
     {
         ennemiMort=false;
@@ -55,6 +59,7 @@ public class Porte : MonoBehaviour
         animPorte.ResetTrigger(triggerOuvrir);
         
         animPorte.SetTrigger(triggerFermer);
+        PorteFermer?.Invoke();
     }
     public void OuvrirPorte()
     {
@@ -65,6 +70,7 @@ public class Porte : MonoBehaviour
         animPorte.ResetTrigger(triggerFermer);
         //Debug.Log("ouverture de la porte");
         animPorte.SetTrigger(triggerOuvrir);
+        PorteOuverte?.Invoke();
     }
 
 }
