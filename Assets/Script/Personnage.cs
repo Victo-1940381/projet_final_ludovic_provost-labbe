@@ -31,6 +31,7 @@ public class Personnage : MonoBehaviour
     /// </summary>
     private ZoneInteraction zoneInteraction;
 
+
     public ZoneInteraction ZoneInteraction
     {
         get => zoneInteraction;
@@ -119,6 +120,17 @@ public class Personnage : MonoBehaviour
             AttaqueEnCours = true;
         }
     }
+    public void OnInteraction(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            InteractionEnCours = true;
+        }
+        if(context.canceled && InteractionEnCours)
+        {
+            InteractionEnCours = false;
+        }
+    }
     public void Attaquer()
     {
         //Debug.Log("entrer dans la methode attaquer");
@@ -136,8 +148,7 @@ public class Personnage : MonoBehaviour
     public void ResetInteraction()
     {
         tempsActivationObjet = 0.0f;
-        ControleInteraction controle = ControleInteraction.Instance;
-        controle.AfficherValeur(tempsActivationObjet);
+        controleInteraction.AfficherValeur(tempsActivationObjet);
     }
    
     public void Deplacer()
@@ -155,6 +166,20 @@ public class Personnage : MonoBehaviour
         {
             Quaternion deltaRot = Quaternion.Euler(0.0f, controleRotation * vitesseRotation * Time.fixedDeltaTime, 0.0f);
             rb.MoveRotation(rb.rotation * deltaRot);
+        }
+    }
+    public void IncrementerInteraction()
+    {
+        if(ZoneInteraction != null)
+        {
+            tempsActivationObjet += Time.deltaTime;
+            controleInteraction.AfficherValeur(tempsActivationObjet / ZoneInteraction.DureeInteraction);
+            if(tempsActivationObjet > ZoneInteraction.DureeInteraction)
+            {
+                ZoneInteraction.Objet.CompleterInteraction();
+                ZoneInteraction = null;
+                InteractionEnCours = false;
+            }
         }
     }
 }
