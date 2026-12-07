@@ -17,6 +17,10 @@ public class EtatAttente : EtatPersonnage
         {
             return new EtatAttaque();
         }
+        if (personnage.InteractionEnCours)
+        {
+            return new EtatInteraction();
+        }
         return this;
     }
 }
