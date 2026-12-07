@@ -8,6 +8,7 @@ TagManager:
   - PorteZone1
   - PorteZone3
   - PortePrison
+  - Personnage
   layers:
   - Default
   - TransparentFX

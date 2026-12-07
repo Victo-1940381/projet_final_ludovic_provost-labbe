@@ -5,6 +5,10 @@ public class PortePrison : MonoBehaviour
 {
     [SerializeField, Tooltip("animator de la porte de prison")]
     private Animator animPorte;
+    [SerializeField,Tooltip("le personnage")]
+    private Personnage personnage;
+    [SerializeField]
+    private BoxCollider ZonePorteInteraction;
     private string triggerOuvrir = "Ouvrir";
     private string boolCle = "Cle";
     private bool cle;
@@ -32,10 +36,13 @@ public class PortePrison : MonoBehaviour
         if (cle)
         {
             animPorte.SetTrigger(triggerOuvrir);
+            personnage.ZoneInteraction = null;
+            ZonePorteInteraction.enabled = false;
         }
         else
         {
             StartCoroutine(CoroutineMessage());
+            
         }
     }
 

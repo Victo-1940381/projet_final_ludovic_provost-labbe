@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Animator))]
 public class Personnage : MonoBehaviour
 {
+    [SerializeField,Tooltip(" le Controle  de Interaction")]
+    private ControleInteraction controleInteraction;
     private Rigidbody rb;
     private Animator personnageAnim;
     private Vector2 controleDeplacement;
@@ -22,7 +24,29 @@ public class Personnage : MonoBehaviour
     public bool EnDeplacement => enMarche || enRotation;
 
     public bool InteractionEnCours { get; private set; }
+    private float tempsActivationObjet;
+    /// <summary>
+    /// code emprunter du projet demo-rpg
+    /// https://github.com/Cours-Alexandre-Ouellet/demo-rpg
+    /// </summary>
+    private ZoneInteraction zoneInteraction;
 
+    public ZoneInteraction ZoneInteraction
+    {
+        get => zoneInteraction;
+        set
+        {
+            if (value != zoneInteraction)
+            {
+                zoneInteraction = value;
+                ResetInteraction();
+                controleInteraction.SetVisible(zoneInteraction != null);
+            }
+        }
+    }
+    /// <summary>
+    /// fin du code emprunter
+    /// </summary>
     private EtatPersonnage etatPrecedent;
     private EtatPersonnage etatSuivant;
     [SerializeField,Tooltip("le nombre de vie du personnage")]
@@ -108,6 +132,12 @@ public class Personnage : MonoBehaviour
 
         yield return new WaitForSeconds(TempsAttaque);
         AttaqueEnCours = false;
+    }
+    public void ResetInteraction()
+    {
+        tempsActivationObjet = 0.0f;
+        ControleInteraction controle = ControleInteraction.Instance;
+        controle.AfficherValeur(tempsActivationObjet);
     }
    
     public void Deplacer()

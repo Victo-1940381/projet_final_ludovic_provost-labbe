@@ -51,4 +51,5 @@ public class ControleInteraction : MonoBehaviour
     {
         progression.fillAmount = Mathf.Clamp01(valeur);
     }
+
 }
