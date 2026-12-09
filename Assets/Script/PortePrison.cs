@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using System.Collections;
 using UnityEngine;
 [RequireComponent(typeof(Animator))]
@@ -12,9 +13,10 @@ public class PortePrison : MonoBehaviour
     private string triggerOuvrir = "Ouvrir";
     private string boolCle = "Cle";
     private bool cle;
-    [SerializeField,Tooltip("gameobject du message temporaire")]
-    private GameObject Message;
-
+    [SerializeField,Tooltip("animator du message temporaire")]
+    private Animator Message;
+    [SerializeField,Tooltip("le game object de icone de cle dans ui")]
+    private GameObject CleUi;
     private void Awake()
     {
         cle = false;
@@ -27,15 +29,17 @@ public class PortePrison : MonoBehaviour
     }
     private IEnumerator CoroutineMessage()
     {
-        Message.SetActive(true);
-        yield return new WaitForSeconds(20);
-        Message.SetActive(false);
+        Message.SetBool("EstOuvert", true);
+        yield return new WaitForSeconds(3);
+        Message.SetBool("EstOuvert", false);
     }
     public void OuvrirPorte()
     {
         if (cle)
         {
+
             animPorte.SetTrigger(triggerOuvrir);
+            CleUi.SetActive(false);
             personnage.ZoneInteraction = null;
             ZonePorteInteraction.enabled = false;
         }
