@@ -10,12 +10,14 @@ public class GestionJeu : MonoBehaviour
     public void gagner()
     {
         fenetreWin.SetBool(boolAnim, true);
+        ControleurJeu.Instance.controle.actions.FindActionMap("player").Disable();
         ControleurJeu.Instance.PauserJeu();
         
     }
     public void Perdre()
     {
         fenetreLose.SetBool(boolAnim, true);
+        ControleurJeu.Instance.controle.actions.FindActionMap("player").Disable();
         ControleurJeu.Instance.PauserJeu();
         
 

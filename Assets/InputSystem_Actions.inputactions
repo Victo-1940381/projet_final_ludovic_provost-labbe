@@ -1010,6 +1010,35 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "universel",
+            "id": "77b70d65-e14d-43ea-9c3d-f456b62d1cb0",
+            "actions": [
+                {
+                    "name": "FenetreConfigSon",
+                    "type": "Button",
+                    "id": "672e7462-b30f-44fd-8e97-cd70fd05cf82",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "3f51c575-319c-4496-ac94-5790436a83ad",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "FenetreConfigSon",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": [

@@ -1,9 +1,12 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ControleurJeu : MonoBehaviour
 {
     public static ControleurJeu Instance { get; private set; }
     public string NomJoueur {  get; private set; }
+    [field:SerializeField, Tooltip("les controles")]
+    public PlayerInput controle {  get; private set; }
     private void Awake()
     {
         if(Instance == null)
