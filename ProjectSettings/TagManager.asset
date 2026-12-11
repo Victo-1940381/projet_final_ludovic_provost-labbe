@@ -9,6 +9,7 @@ TagManager:
   - PorteZone3
   - PortePrison
   - Personnage
+  - Ennemi
   layers:
   - Default
   - TransparentFX

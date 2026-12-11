@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Animator))]
@@ -8,6 +9,10 @@ public class Personnage : MonoBehaviour
     [SerializeField,Tooltip(" le Controle  de Interaction")]
     private ControleInteraction controleInteraction;
     private Rigidbody rb;
+    [SerializeField, Tooltip("l'arme du personnage")]
+    private Arme arme;
+    [SerializeField,Tooltip("la barre de vie du personnage")]
+    private BarreVie barreVie;
     private Animator personnageAnim;
     private Vector2 controleDeplacement;
     private float controleRotation;
@@ -17,10 +22,13 @@ public class Personnage : MonoBehaviour
     private float vitesse;
     [SerializeField,Tooltip("delai de l'attaque")]
     private float TempsAttaque;
+    [SerializeField, Tooltip("le nombre de degat du personnage")]
+    private float degat;
     public bool AttaqueEnCours {  get; private set; }
 
     private bool enMarche;
     private bool enRotation;
+    
     public bool EnDeplacement => enMarche || enRotation;
 
     public bool InteractionEnCours { get; private set; }
@@ -53,12 +61,14 @@ public class Personnage : MonoBehaviour
     [SerializeField,Tooltip("le nombre de vie du personnage")]
     private float VieMax;
     private float vie;
-
+    [SerializeField,Tooltip("mort du joueur")]
+    private UnityEvent mort;
     private void Awake()
     {
         etatSuivant = new EtatAttente();
         personnageAnim = GetComponent<Animator>();
         vie = VieMax;
+        barreVie.SetProgression(vie / VieMax);
         rb = GetComponent<Rigidbody>();
     }
     /// <summary>
@@ -139,6 +149,7 @@ public class Personnage : MonoBehaviour
 
     public IEnumerator CoroutineDeAttaque()
     {
+        arme.SetArme(AttaqueEnCours, degat);
         //Debug.Log("entrer dans la coroutine d'attaque");
         personnageAnim.SetTrigger("Attaquer");
 
@@ -150,7 +161,16 @@ public class Personnage : MonoBehaviour
         tempsActivationObjet = 0.0f;
         controleInteraction.AfficherValeur(tempsActivationObjet);
     }
-   
+   public void RecevoirDegat(float NombreDegat)
+    {
+        if (vie <= 0) return;
+        vie -= NombreDegat;
+        barreVie.SetProgression(vie / VieMax);
+        if(vie<= 0)
+        {
+            mort.Invoke();
+        }
+    }
     public void Deplacer()
     {
         Vector3 direction = rb.rotation * new Vector3(controleDeplacement.x, 0.0f, controleDeplacement.y);

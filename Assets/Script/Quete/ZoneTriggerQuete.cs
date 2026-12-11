@@ -9,6 +9,7 @@ public class ZoneTriggerQuete : MonoBehaviour
         if(other.tag == "Personnage")
         {
             gestionQuete.TerminerQueteActuel();
+            this.gameObject.GetComponent<BoxCollider>().enabled = false;
         }
         
     }
