@@ -56,10 +56,11 @@ public class Porte : MonoBehaviour
     }
     public void FermerPorte()
     {
+        PorteFermer?.Invoke();
         animPorte.ResetTrigger(triggerOuvrir);
         
         animPorte.SetTrigger(triggerFermer);
-        PorteFermer?.Invoke();
+        
     }
     public void OuvrirPorte()
     {
@@ -67,10 +68,11 @@ public class Porte : MonoBehaviour
         {
             return;
         }
+        PorteOuverte?.Invoke();
         animPorte.ResetTrigger(triggerFermer);
         //Debug.Log("ouverture de la porte");
         animPorte.SetTrigger(triggerOuvrir);
-        PorteOuverte?.Invoke();
+        
     }
 
 }
