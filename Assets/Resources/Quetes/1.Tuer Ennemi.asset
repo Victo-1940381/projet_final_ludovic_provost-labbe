@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e073f662bd0f11f489e3b477b407b14b, type: 3}
+  m_Name: 1.Tuer Ennemi
+  m_EditorClassIdentifier: Assembly-CSharp::Quete
+  <TexteObjectif>k__BackingField: tuer tout les ennemis
+  <nombreRequis>k__BackingField: 2
+  <ProchaineQuete>k__BackingField: {fileID: 11400000, guid: 7194ce72fb05c4b4dbdcada3e8a380a5, type: 2}

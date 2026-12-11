@@ -119,11 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!95 &8460765 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 5595378760923630018, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-  m_PrefabInstance: {fileID: 4216199144534750022}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8460768 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7279373184584386526, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
@@ -1556,7 +1551,7 @@ AudioSource:
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
-  DopplerLevel: 1
+  DopplerLevel: 0
   MinDistance: 1
   MaxDistance: 500
   Pan2D: 0
@@ -2638,6 +2633,18 @@ MonoBehaviour:
   win:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1473015237}
+        m_TargetAssemblyTypeName: GestionQuete, Assembly-CSharp
+        m_MethodName: TerminerQueteActuel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 743279959}
         m_TargetAssemblyTypeName: GestionJeu, Assembly-CSharp
         m_MethodName: gagner
@@ -5439,6 +5446,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1473015236}
+  - component: {fileID: 1473015237}
   m_Layer: 5
   m_Name: IndicateurQuete
   m_TagString: Untagged
@@ -5466,6 +5474,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 1, y: 1}
+--- !u!114 &1473015237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1473015235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1a2a158afb7a442988025f794e7394, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GestionQuete
+  texteObjectif: {fileID: 31905462}
+  queteActuel: {fileID: 11400000, guid: 92be1a496c824e0449aa956b5998f15f, type: 2}
 --- !u!1 &1490620484
 GameObject:
   m_ObjectHideFlags: 0
@@ -5712,6 +5734,54 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 672e7462-b30f-44fd-8e97-cd70fd05cf82
     m_ActionName: 'universel/FenetreConfigSon[/Keyboard/escape]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1562583012}
+        m_TargetAssemblyTypeName: Porte, Assembly-CSharp
+        m_MethodName: EnnemiMort
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 8d73aebd-39d9-4c66-9db2-e54041c9533f
+    m_ActionName: 'Player/test mort[/Keyboard/m]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1562583012}
+        m_TargetAssemblyTypeName: Porte, Assembly-CSharp
+        m_MethodName: DemanderOuverture
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 8523f4e6-f753-414f-a0eb-c8783f70fc7d
+    m_ActionName: 'Player/test open[/Keyboard/o]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1562583012}
+        m_TargetAssemblyTypeName: Porte, Assembly-CSharp
+        m_MethodName: DemanderFermeture
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 194f49e2-96de-4be8-b8fa-cf99581b1aae
+    m_ActionName: 'Player/test close[/Keyboard/l]'
   m_NeverAutoSwitchControlSchemes: 1
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -6482,8 +6552,8 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
+  Priority: 10
+  DopplerLevel: 0
   MinDistance: 1
   MaxDistance: 500
   Pan2D: 0
@@ -7393,50 +7463,30 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1841738731}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 1562583012}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1841738731}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 1562583012}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
@@ -7444,15 +7494,7 @@ PrefabInstance:
       value: JouerSfx
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: FermerPorte
-      objectReference: {fileID: 0}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
@@ -7460,56 +7502,24 @@ PrefabInstance:
       value: JouerSfx
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: OuvrirPorte
-      objectReference: {fileID: 0}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GestionnaireDeSFX, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: Porte, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_IntArgument
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GestionnaireDeSFX, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: Porte, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 1941425381956690768, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3617597668028961469, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4527309389746091016, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: CleUi
@@ -7523,14 +7533,6 @@ PrefabInstance:
       propertyPath: personnage
       value: 
       objectReference: {fileID: 1867350329}
-    - target: {fileID: 4647262508786119418, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -8.34
-      objectReference: {fileID: 0}
-    - target: {fileID: 4647262508786119418, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 24.12
-      objectReference: {fileID: 0}
     - target: {fileID: 5419435697702414400, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -7539,34 +7541,38 @@ PrefabInstance:
       propertyPath: m_Name
       value: Niveau
       objectReference: {fileID: 0}
-    - target: {fileID: 5595378760923630018, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_Controller
+    - target: {fileID: 5663209142675096256, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
+      propertyPath: interaction.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5663209142675096256, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
+      propertyPath: interaction.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5663209142675096256, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
+      propertyPath: interaction.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 9100000, guid: fd7483490541b954bad8579c20f58a48, type: 2}
-    - target: {fileID: 6622521260551198645, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_Size.x
-      value: 1.9255813
+      objectReference: {fileID: 1473015237}
+    - target: {fileID: 5663209142675096256, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
+      propertyPath: interaction.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
       objectReference: {fileID: 0}
-    - target: {fileID: 6622521260551198645, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_Size.z
-      value: 1.3742981
+    - target: {fileID: 5663209142675096256, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
+      propertyPath: interaction.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: TerminerQueteActuel
       objectReference: {fileID: 0}
-    - target: {fileID: 6622521260551198645, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_Enabled
-      value: 0
+    - target: {fileID: 5663209142675096256, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
+      propertyPath: interaction.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: GestionQuete, Assembly-CSharp
       objectReference: {fileID: 0}
-    - target: {fileID: 6622521260551198645, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_Center.x
-      value: -0.28720933
+    - target: {fileID: 5663209142675096256, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
+      propertyPath: interaction.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
-    - target: {fileID: 6622521260551198645, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_Center.z
-      value: -0.56285095
-      objectReference: {fileID: 0}
-    - target: {fileID: 6622521260551198645, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_IsTrigger
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 6550600667681511816, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
+      propertyPath: gestionQuete
+      value: 
+      objectReference: {fileID: 1473015237}
     - target: {fileID: 6982023606245122186, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: m_Size.z
       value: 2.229908
@@ -7575,10 +7581,6 @@ PrefabInstance:
       propertyPath: m_Center.z
       value: 0.69709206
       objectReference: {fileID: 0}
-    - target: {fileID: 7279373184584386526, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: animPorte
-      value: 
-      objectReference: {fileID: 8460765}
     - target: {fileID: 7279373184584386526, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.size
       value: 2
@@ -7620,10 +7622,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1841738731}
     - target: {fileID: 7279373184584386526, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7279373184584386526, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -7634,10 +7632,6 @@ PrefabInstance:
     - target: {fileID: 7279373184584386526, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteFermer.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: JouerSfx
-      objectReference: {fileID: 0}
-    - target: {fileID: 7279373184584386526, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7279373184584386526, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
       propertyPath: PorteOuverte.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
@@ -7727,10 +7721,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9035295064069563200, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 6
-      objectReference: {fileID: 0}
+    - target: {fileID: 8731692243934472074, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
+      propertyPath: gestionQuete
+      value: 
+      objectReference: {fileID: 1473015237}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
