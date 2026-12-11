@@ -7791,6 +7791,10 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5763320883221820722, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
+      propertyPath: TempsAttaque
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5763320883221820722, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
       propertyPath: controleInteraction
       value: 
       objectReference: {fileID: 687358311}
