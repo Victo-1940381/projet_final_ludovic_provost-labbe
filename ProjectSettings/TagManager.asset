@@ -10,6 +10,8 @@ TagManager:
   - PortePrison
   - Personnage
   - Ennemi
+  - ArmePersonnage
+  - ArmeEnnemi
   layers:
   - Default
   - TransparentFX

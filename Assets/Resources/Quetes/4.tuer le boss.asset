@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: 4.tuer le boss
   m_EditorClassIdentifier: Assembly-CSharp::Quete
   <TexteObjectif>k__BackingField: tuer le boss qui garde la cle
-  <nombreRequis>k__BackingField: 0
+  <nombreRequis>k__BackingField: 1
   <ProchaineQuete>k__BackingField: {fileID: 11400000, guid: fbf946feb2852a14e824be6cada1d654, type: 2}

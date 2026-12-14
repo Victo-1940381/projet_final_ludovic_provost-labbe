@@ -1298,6 +1298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6a62e436483ce2419e80cec1006be1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControleurJeu
+  <Personnage>k__BackingField: {fileID: 1867350329}
   <controle>k__BackingField: {fileID: 1537770584}
 --- !u!1 &410087039
 GameObject:
@@ -5874,54 +5875,6 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 672e7462-b30f-44fd-8e97-cd70fd05cf82
     m_ActionName: 'universel/FenetreConfigSon[/Keyboard/escape]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1562583012}
-        m_TargetAssemblyTypeName: Porte, Assembly-CSharp
-        m_MethodName: EnnemiMort
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 8d73aebd-39d9-4c66-9db2-e54041c9533f
-    m_ActionName: 'Player/test mort[/Keyboard/m]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1562583012}
-        m_TargetAssemblyTypeName: Porte, Assembly-CSharp
-        m_MethodName: DemanderOuverture
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 8523f4e6-f753-414f-a0eb-c8783f70fc7d
-    m_ActionName: 'Player/test open[/Keyboard/o]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1562583012}
-        m_TargetAssemblyTypeName: Porte, Assembly-CSharp
-        m_MethodName: DemanderFermeture
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 194f49e2-96de-4be8-b8fa-cf99581b1aae
-    m_ActionName: 'Player/test close[/Keyboard/l]'
   m_NeverAutoSwitchControlSchemes: 1
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -5942,17 +5895,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1562583012 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 210063579906534688, guid: e7cc0d907ed69c243a96ac55dcae1e1e, type: 3}
-  m_PrefabInstance: {fileID: 4216199144534750022}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9fb7007d787df84c97611c0db09496b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Porte
 --- !u!1 &1569738135
 GameObject:
   m_ObjectHideFlags: 0
@@ -8018,7 +7960,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5659469695946493709, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
       propertyPath: m_TagString
-      value: Personnage
+      value: ArmePersonnage
       objectReference: {fileID: 0}
     - target: {fileID: 5763320883221820722, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
       propertyPath: arme
@@ -8048,6 +7990,34 @@ PrefabInstance:
       propertyPath: controleInteraction
       value: 
       objectReference: {fileID: 687358311}
+    - target: {fileID: 5763320883221820722, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
+      propertyPath: mort.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5763320883221820722, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
+      propertyPath: mort.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5763320883221820722, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
+      propertyPath: mort.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 743279959}
+    - target: {fileID: 5763320883221820722, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
+      propertyPath: mort.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5763320883221820722, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
+      propertyPath: mort.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perdre
+      objectReference: {fileID: 0}
+    - target: {fileID: 5763320883221820722, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
+      propertyPath: mort.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GestionJeu, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5763320883221820722, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
+      propertyPath: mort.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7381569432379578487, guid: d8118b7a933c63148b1a2fba8a25b0f4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.16155195

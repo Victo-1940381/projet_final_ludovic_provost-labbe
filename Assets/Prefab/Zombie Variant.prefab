@@ -177,7 +177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3885593889484172624, guid: aa27a5d234e148745a90790e1c87ce24, type: 3}
       propertyPath: m_TagString
-      value: Ennemi
+      value: ArmeEnnemi
       objectReference: {fileID: 0}
     - target: {fileID: 6468947386269648025, guid: aa27a5d234e148745a90790e1c87ce24, type: 3}
       propertyPath: m_LocalPosition.x

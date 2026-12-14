@@ -60,9 +60,13 @@ public class Ennemi : MonoBehaviour
                 AttquerOuPoursuitte(distanceDuJoueur);
                 return;
             }
+            else
+            {
+                patrouiller();
+            }
 
         }
-        patrouiller();
+        
     }
     private void patrouiller()
     {
@@ -95,6 +99,7 @@ public class Ennemi : MonoBehaviour
     {
         if(distanceDuJoueur> donneeEnnemi.rayonAttaque)
         {
+            if (attaqueEnCours) return;
             agent.isStopped = false;
             AjouterDestination(Joueur.position);
             Marcher(true);
@@ -104,7 +109,11 @@ public class Ennemi : MonoBehaviour
             agent.isStopped = true;
             Marcher(false);
             FaceACible(Joueur.position);
-            StartCoroutine(Attaquer());
+            if (!attaqueEnCours)
+            {
+                StartCoroutine(Attaquer());
+            }
+            
         }
     }
     private IEnumerator Attaquer()
@@ -113,6 +122,7 @@ public class Ennemi : MonoBehaviour
         arme.SetArme(attaqueEnCours,donneeEnnemi.damage);
         anim.SetTrigger("Attaquer");
         yield return new WaitForSeconds(donneeEnnemi.delaiAttaque);
+        arme.SetArme(false, 0f);
         attaqueEnCours = false;
     }
     private IEnumerator Mourir()

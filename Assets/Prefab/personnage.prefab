@@ -811,10 +811,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc7ca987c5d51394782d8a732304c5cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Personnage
+  controleInteraction: {fileID: 0}
+  arme: {fileID: 0}
+  barreVie: {fileID: 0}
   vitesseRotation: 135
   vitesse: 10
   TempsAttaque: 1
+  degat: 0
   VieMax: 20
+  mort:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!82 &8826949542248461616
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1904,7 +1911,7 @@ GameObject:
   - component: {fileID: 5637008841309669070}
   m_Layer: 0
   m_Name: OHS03Polyart
-  m_TagString: Untagged
+  m_TagString: ArmePersonnage
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

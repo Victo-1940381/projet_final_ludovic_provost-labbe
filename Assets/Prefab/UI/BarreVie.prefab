@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8632526595935286622}
   - component: {fileID: 3392998429951773744}
   - component: {fileID: 2986187609761019128}
+  - component: {fileID: 8274987949795951282}
   m_Layer: 5
   m_Name: BarreVie
   m_TagString: Untagged
@@ -90,6 +91,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarreVie
   barre: {fileID: 4426758194347247233}
+--- !u!114 &8274987949795951282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3522093839195713668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f6b6f02396a07746b83817124719c62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FaceACamera
 --- !u!1 &6207370011830393891
 GameObject:
   m_ObjectHideFlags: 0
