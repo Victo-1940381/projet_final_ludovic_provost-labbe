@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DonneeEnnemi
   <vieMax>k__BackingField: 12
   <vitesse>k__BackingField: 1
-  <rayonPoursuite>k__BackingField: 5
+  <rayonPoursuite>k__BackingField: 7
   <rayonAttaque>k__BackingField: 2.5
   <damage>k__BackingField: 3
   <delaiAttaque>k__BackingField: 5

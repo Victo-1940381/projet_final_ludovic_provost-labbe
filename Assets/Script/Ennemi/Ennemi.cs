@@ -7,8 +7,11 @@ public class Ennemi : MonoBehaviour
 {
     [SerializeField,Tooltip("les donnee de l'ennemi")]
     private DonneeEnnemi donneeEnnemi;
+    [SerializeField,Tooltip("la zone des ennemi")]
+    private ZoneEnnemi zoneEnnemi;
     [SerializeField,Tooltip("la position du joueur")]
     private Transform Joueur;
+    
     [SerializeField,Tooltip("le systeme de quetes")]
     private GestionQuete quetes;
     
@@ -129,6 +132,8 @@ public class Ennemi : MonoBehaviour
     {
         anim.SetTrigger("Mourir");
         quetes.AjouterProgres();
+        zoneEnnemi.AjouterEnnemi();
+
         yield return new WaitForSeconds(tempsMort);
         Destroy(gameObject);
     }
@@ -169,6 +174,18 @@ public class Ennemi : MonoBehaviour
         {
             StartCoroutine(Mourir());
         }
+    }
+    private void OnDrawGizmosSelected()
+    {
+        //rayon patrouille
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(transform.position, donneeEnnemi.rayonPatrouille);
+        //rayon poursuite
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, donneeEnnemi.rayonPoursuite);
+        //rayon attaque
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, donneeEnnemi.rayonAttaque);
     }
 
 

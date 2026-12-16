@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DonneeEnnemi
   <vieMax>k__BackingField: 6
   <vitesse>k__BackingField: 2
-  <rayonPoursuite>k__BackingField: 5
+  <rayonPoursuite>k__BackingField: 7
   <rayonAttaque>k__BackingField: 2.5
   <damage>k__BackingField: 1
   <delaiAttaque>k__BackingField: 3
   <rayonPatrouille>k__BackingField: 12
-  <tempsAttenteMin>k__BackingField: 3
-  <tempsAttenteMax>k__BackingField: 8
+  <tempsAttenteMin>k__BackingField: 2
+  <tempsAttenteMax>k__BackingField: 5

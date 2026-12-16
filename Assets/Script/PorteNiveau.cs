@@ -58,7 +58,7 @@ public class Porte : MonoBehaviour
     {
         PorteFermer?.Invoke();
         animPorte.ResetTrigger(triggerOuvrir);
-        
+        Debug.Log("fermeture de la porte");
         animPorte.SetTrigger(triggerFermer);
         
     }

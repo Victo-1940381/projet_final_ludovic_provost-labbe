@@ -26,7 +26,7 @@ public class GestionQuete : MonoBehaviour
 
         if(nombreRequisActuel >= queteActuel.nombreRequis)
         {
-
+            TerminerQueteActuel();
         }
     }
     public void TerminerQueteActuel()
