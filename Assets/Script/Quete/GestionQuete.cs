@@ -16,15 +16,15 @@ public class GestionQuete : MonoBehaviour
     {
         queteActuel = nouvelleQuete;
         nombreRequisActuel = 0;
-        mettreAJourUI();
+        MettreAJourUI();
     }
     public void AjouterProgres()
     {
-        if (queteActuel == null || queteActuel.nombreRequis <= 0) return;
+        if (queteActuel == null || queteActuel.NombreRequis <= 0) return;
         nombreRequisActuel ++;
-        mettreAJourUI();
+        MettreAJourUI();
 
-        if(nombreRequisActuel >= queteActuel.nombreRequis)
+        if(nombreRequisActuel >= queteActuel.NombreRequis)
         {
             TerminerQueteActuel();
         }
@@ -39,7 +39,7 @@ public class GestionQuete : MonoBehaviour
             texteObjectif.text = "gagner";
         }
     }
-    private void mettreAJourUI()
+    private void MettreAJourUI()
     {
         if (texteObjectif == null) return;
         if (queteActuel == null)
@@ -47,8 +47,8 @@ public class GestionQuete : MonoBehaviour
             texteObjectif.text = "gagner";
             return;
         }
-        texteObjectif.text = queteActuel.nombreRequis > 0 ?
-             $"{queteActuel.TexteObjectif} ({nombreRequisActuel}/ {queteActuel.nombreRequis})" :
+        texteObjectif.text = queteActuel.NombreRequis > 0 ?
+             $"{queteActuel.TexteObjectif} ({nombreRequisActuel}/ {queteActuel.NombreRequis})" :
               queteActuel.TexteObjectif;
     }
 }

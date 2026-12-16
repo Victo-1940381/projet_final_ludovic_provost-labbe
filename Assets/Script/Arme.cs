@@ -3,7 +3,7 @@ using UnityEngine;
 public class Arme : MonoBehaviour
 {
     private bool attaque;
-    private float DMG;
+    private float damage;
     private bool dejaToucher;
     private void Start()
     {
@@ -18,7 +18,7 @@ public class Arme : MonoBehaviour
         {
            dejaToucher =true;
            
-            ControleurJeu.Instance.Personnage.RecevoirDegat(DMG);
+            ControleurJeu.Instance.Personnage.RecevoirDegat(damage);
                 
             
             
@@ -26,7 +26,7 @@ public class Arme : MonoBehaviour
         if (other.tag == "Ennemi" && this.tag == "ArmePersonnage")
         {
            dejaToucher =true;
-           other.GetComponent<Ennemi>().RecevoirDegat(DMG);
+           other.GetComponent<Ennemi>().RecevoirDegat(damage);
                 
             
 
@@ -36,7 +36,7 @@ public class Arme : MonoBehaviour
     public void SetArme(bool attaquer,float dmg)
     {
         attaque = attaquer;
-        DMG = dmg;
+        damage = dmg;
 
         if (attaquer)
         {

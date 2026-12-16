@@ -9,7 +9,7 @@ public class EtatPorteFermee : EtatPorte
     }
     public override EtatPorte ExecuterEtat(Porte porte)
     {
-        if(porte.EstOuvert && porte.ennemiMort)
+        if(porte.EstOuvert && porte.EnnemisMort)
         {
             return new EtatPorteOuverte();
         }

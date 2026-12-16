@@ -4,7 +4,6 @@ using UnityEngine.UI;
 
 public class ControleSon : MonoBehaviour
 {
-
     [SerializeField,Tooltip("audiomixer de la scene")]
     private AudioMixer audioMixer;
     [SerializeField,Tooltip("le slider du volume")]

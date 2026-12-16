@@ -7,7 +7,7 @@ public class Quete : ScriptableObject
     public string TexteObjectif { get; private set; }
     [field:SerializeField, Tooltip("le nombre requis pour terminer la quete (0 si pas requis)")]
 
-    public int nombreRequis {  get; private set; }
+    public int NombreRequis {  get; private set; }
     [field:SerializeField, Tooltip("la prochaine quete")]
     public Quete ProchaineQuete {  get; private set; }
 }

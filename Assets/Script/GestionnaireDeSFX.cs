@@ -6,16 +6,16 @@ public class GestionnaireDeSFX : MonoBehaviour
         "1:fermer gate en metal")]
     private AudioClip[] listeSfx;
     [SerializeField, Tooltip("audio souce des sfx")]
-    private AudioSource Source;
+    private AudioSource source;
 
     public void JouerSfx(int numSfx)
     {
-        Source.clip = listeSfx[numSfx];
-        Source.loop = false;
-        Source.Play();
+        source.clip = listeSfx[numSfx];
+        source.loop = false;
+        source.Play();
     }
     public void ArreterSfx()
     {
-        Source.Stop();
+        source.Stop();
     }
 }

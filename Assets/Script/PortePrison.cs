@@ -9,18 +9,19 @@ public class PortePrison : MonoBehaviour
     [SerializeField,Tooltip("le personnage")]
     private Personnage personnage;
     [SerializeField]
-    private BoxCollider ZonePorteInteraction;
-    private string triggerOuvrir = "Ouvrir";
-    private string boolCle = "Cle";
+    private BoxCollider zonePorteInteraction;
+    private string triggerOuvrir;
+    private string boolCle;
     private bool cle;
     [SerializeField,Tooltip("animator du message temporaire")]
-    private Animator Message;
+    private Animator message;
     [SerializeField,Tooltip("le game object de icone de cle dans ui")]
-    private GameObject CleUi;
+    private GameObject cleUi;
     private void Awake()
     {
         cle = false;
-
+        triggerOuvrir = "Ouvrir";
+        boolCle = "Cle";
     }
     public void RamasserCle()
     {
@@ -29,9 +30,9 @@ public class PortePrison : MonoBehaviour
     }
     private IEnumerator CoroutineMessage()
     {
-        Message.SetBool("EstOuvert", true);
+        message.SetBool("EstOuvert", true);
         yield return new WaitForSeconds(3);
-        Message.SetBool("EstOuvert", false);
+        message.SetBool("EstOuvert", false);
     }
     public void OuvrirPorte()
     {
@@ -39,9 +40,9 @@ public class PortePrison : MonoBehaviour
         {
 
             animPorte.SetTrigger(triggerOuvrir);
-            CleUi.SetActive(false);
+            cleUi.SetActive(false);
             personnage.ZoneInteraction = null;
-            ZonePorteInteraction.enabled = false;
+            zonePorteInteraction.enabled = false;
         }
         else
         {

@@ -9,7 +9,7 @@ public class ControleurJeu : MonoBehaviour
     [field:SerializeField, Tooltip("le joueur")]
     public Personnage Personnage { get; private set; }
     [field:SerializeField, Tooltip("les controles")]
-    public PlayerInput controle {  get; private set; }
+    public PlayerInput Controle {  get; private set; }
     private void Awake()
     {
         if(Instance == null)

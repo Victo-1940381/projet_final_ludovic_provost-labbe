@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: 5. rammaser la cle
   m_EditorClassIdentifier: Assembly-CSharp::Quete
   <TexteObjectif>k__BackingField: Rammaser la cle
-  <nombreRequis>k__BackingField: 0
+  <NombreRequis>k__BackingField: 1
   <ProchaineQuete>k__BackingField: {fileID: 11400000, guid: 668db1e5b67e84b44b19c3bbc4154bd7, type: 2}

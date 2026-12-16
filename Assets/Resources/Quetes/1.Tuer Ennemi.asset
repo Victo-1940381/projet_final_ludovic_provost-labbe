@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: 1.Tuer Ennemi
   m_EditorClassIdentifier: Assembly-CSharp::Quete
   <TexteObjectif>k__BackingField: tuer tout les ennemis
-  <nombreRequis>k__BackingField: 2
+  <NombreRequis>k__BackingField: 2
   <ProchaineQuete>k__BackingField: {fileID: 11400000, guid: 7194ce72fb05c4b4dbdcada3e8a380a5, type: 2}

@@ -10,7 +10,7 @@ public class Ennemi : MonoBehaviour
     [SerializeField,Tooltip("la zone des ennemi")]
     private ZoneEnnemi zoneEnnemi;
     [SerializeField,Tooltip("la position du joueur")]
-    private Transform Joueur;
+    private Transform joueur;
     
     [SerializeField,Tooltip("le systeme de quetes")]
     private GestionQuete quetes;
@@ -22,11 +22,11 @@ public class Ennemi : MonoBehaviour
 
     public Vector3 Destination {  get; private set; }
 
-    public bool attaqueEnCours { get; private set; }
+    public bool AttaqueEnCours { get; private set; }
     [SerializeField, Tooltip("arme de l'ennemi")]
     private Arme arme;
 
-    private float TempsAttendu;
+    private float tempsAttendu;
 
     private float vie;
     [SerializeField,Tooltip("la barre de vie de l'ennemi")]
@@ -42,7 +42,7 @@ public class Ennemi : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         anim = GetComponent<Animator>();
-        attaqueEnCours = false;
+        AttaqueEnCours = false;
         vie = donneeEnnemi.vieMax;
     }
     private void Start()
@@ -53,9 +53,9 @@ public class Ennemi : MonoBehaviour
     private void Update()
     {
         if (mort || vie <= 0) return;
-        if (Joueur != null)
+        if (joueur != null)
         {
-            float distanceDuJoueur = Vector3.Distance(transform.position, Joueur.position);
+            float distanceDuJoueur = Vector3.Distance(transform.position, joueur.position);
 
             if(distanceDuJoueur <= donneeEnnemi.rayonPoursuite)
             {
@@ -65,21 +65,21 @@ public class Ennemi : MonoBehaviour
             }
             else
             {
-                patrouiller();
+                Patrouiller();
             }
 
         }
         
     }
-    private void patrouiller()
+    private void Patrouiller()
     {
         if (attent)
         {
             agent.isStopped = true;
             Marcher(false);
-            TempsAttendu += Time.deltaTime;
+            tempsAttendu += Time.deltaTime;
 
-            if(TempsAttendu>= delaiAttente)
+            if(tempsAttendu>= delaiAttente)
             {
                 attent = false;
                 DestinationRandom();
@@ -92,7 +92,7 @@ public class Ennemi : MonoBehaviour
         if(!agent.pathPending && agent.remainingDistance <= Mathf.Max(agent.stoppingDistance, 1.0f))
         {
             attent = true;
-            TempsAttendu = 0f;
+            tempsAttendu = 0f;
             delaiAttente = Random.Range(donneeEnnemi.tempsAttenteMin, donneeEnnemi.tempsAttenteMax);
             Marcher(false);
         }
@@ -102,17 +102,17 @@ public class Ennemi : MonoBehaviour
     {
         if(distanceDuJoueur> donneeEnnemi.rayonAttaque)
         {
-            if (attaqueEnCours) return;
+            if (AttaqueEnCours) return;
             agent.isStopped = false;
-            AjouterDestination(Joueur.position);
+            AjouterDestination(joueur.position);
             Marcher(true);
         }
         else
         {
             agent.isStopped = true;
             Marcher(false);
-            FaceACible(Joueur.position);
-            if (!attaqueEnCours)
+            FaceACible(joueur.position);
+            if (!AttaqueEnCours)
             {
                 StartCoroutine(Attaquer());
             }
@@ -121,12 +121,12 @@ public class Ennemi : MonoBehaviour
     }
     private IEnumerator Attaquer()
     {
-        attaqueEnCours = true;
-        arme.SetArme(attaqueEnCours,donneeEnnemi.damage);
+        AttaqueEnCours = true;
+        arme.SetArme(AttaqueEnCours,donneeEnnemi.damage);
         anim.SetTrigger("Attaquer");
         yield return new WaitForSeconds(donneeEnnemi.delaiAttaque);
         arme.SetArme(false, 0f);
-        attaqueEnCours = false;
+        AttaqueEnCours = false;
     }
     private IEnumerator Mourir()
     {
@@ -151,14 +151,14 @@ public class Ennemi : MonoBehaviour
             agent.SetDestination(Destination);
         }
     }
-    private void FaceACible(Vector3 PositionCible)
+    private void FaceACible(Vector3 positionCible)
     {
-        Vector3 direction = (PositionCible - transform.position).normalized;
+        Vector3 direction = (positionCible - transform.position).normalized;
         direction.y = 0f;
         if(direction.sqrMagnitude > 0.001f)
         {
-            Quaternion Rotation = Quaternion.LookRotation(direction);
-            transform.rotation = Quaternion.Slerp(transform.rotation, Rotation, Time.deltaTime * 10f);
+            Quaternion rotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, rotation, Time.deltaTime * 10f);
         }
     }
     private void Marcher(bool marcher)

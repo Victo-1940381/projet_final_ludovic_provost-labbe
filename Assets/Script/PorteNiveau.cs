@@ -8,21 +8,24 @@ public class Porte : MonoBehaviour
     private Animator animPorte;
     [SerializeField,Tooltip("si la porte est ouverte au depart")]
     private bool estOuverteAuDepart;
-    private string triggerOuvrir = "Ouvrir";
-    private string triggerFermer = "Fermer";
-    private string BoolEnnemiMort = "EnnemiMort";
+    private string triggerOuvrir;
+    private string triggerFermer;
+    private string boolEnnemiMort;
     [field:SerializeField]
     public bool EstOuvert { get; private set; }
     private EtatPorte etatPrecedent;
     private EtatPorte etatSuivant;
-    public bool ennemiMort {  get; private set; }
+    public bool EnnemisMort {  get; private set; }
     [SerializeField]
-    private UnityEvent PorteOuverte;
+    private UnityEvent porteOuverte;
     [SerializeField]
-    private UnityEvent PorteFermer;
+    private UnityEvent porteFermer;
     private void Awake()
     {
-        ennemiMort=false;
+        triggerFermer = "Fermer";
+        triggerOuvrir = "Ouvrir";
+        boolEnnemiMort = "EnnemiMort";
+        EnnemisMort =false;
         EstOuvert = estOuverteAuDepart;
         etatSuivant = EstOuvert ? new EtatPorteOuverte() : new EtatPorteFermee();
         etatPrecedent = etatSuivant;
@@ -51,12 +54,12 @@ public class Porte : MonoBehaviour
     }
     public void EnnemiMort()
     {
-        ennemiMort=true;
-        animPorte.SetBool(BoolEnnemiMort, true);
+        EnnemisMort=true;
+        animPorte.SetBool(boolEnnemiMort, true);
     }
     public void FermerPorte()
     {
-        PorteFermer?.Invoke();
+        porteFermer?.Invoke();
         animPorte.ResetTrigger(triggerOuvrir);
         Debug.Log("fermeture de la porte");
         animPorte.SetTrigger(triggerFermer);
@@ -64,11 +67,11 @@ public class Porte : MonoBehaviour
     }
     public void OuvrirPorte()
     {
-        if (!ennemiMort)
+        if (!EnnemisMort)
         {
             return;
         }
-        PorteOuverte?.Invoke();
+        porteOuverte?.Invoke();
         animPorte.ResetTrigger(triggerFermer);
         //Debug.Log("ouverture de la porte");
         animPorte.SetTrigger(triggerOuvrir);

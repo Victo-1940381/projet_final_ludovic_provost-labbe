@@ -5,7 +5,7 @@ using UnityEngine.Events;
 public class Cle : MonoBehaviour
 {
     [SerializeField,Tooltip("licone de la cle dans la fenetre de vie")]
-    private GameObject CleUI;
+    private GameObject cleUI;
     [SerializeField,Tooltip("rammaser la cle")]
     private UnityEvent rammaserCle;
     private int nbString;
@@ -16,7 +16,7 @@ public class Cle : MonoBehaviour
     
    public void RammasserCle()
     {
-        CleUI.SetActive(true);
+        cleUI.SetActive(true);
         gameObject.SetActive(false);
         rammaserCle.Invoke();
         personnage.ZoneInteraction = null;

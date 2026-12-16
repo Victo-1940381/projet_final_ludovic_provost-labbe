@@ -5,7 +5,7 @@ public class DonneeDeJeu : MonoBehaviour
     public static DonneeDeJeu InstanceData { get; private set; }
 
     public string NomJoueur { get; private set; }
-    public void changerNom(string nom)
+    public void ChangerNom(string nom)
     {
         NomJoueur = nom;
         //Debug.Log($"nom du joueur(donneeDeJeu) {NomJoueur}");

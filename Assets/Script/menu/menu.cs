@@ -7,18 +7,18 @@ using TMPro;
 public class menu : MonoBehaviour
 {
     [SerializeField,Tooltip("input field du nom ")]
-    private TMP_InputField Nom;
+    private TMP_InputField nom;
     
     public void CommencerJeux()
     {
-        string nomJoueurEntree = Nom != null ? Nom.text.Trim() : "";
+        string nomJoueurEntree = nom != null ? nom.text.Trim() : "";
         if (!string.IsNullOrEmpty(nomJoueurEntree))
         {
-            DonneeDeJeu.InstanceData.changerNom(nomJoueurEntree);
+            DonneeDeJeu.InstanceData.ChangerNom(nomJoueurEntree);
         }
         else
         {
-            DonneeDeJeu.InstanceData.changerNom("Joueur");
+            DonneeDeJeu.InstanceData.ChangerNom("Joueur");
         }
        // Debug.Log($"nom du joueur(menu) {nomJoueurEntree}");
         SceneManager.LoadScene("Jeux");

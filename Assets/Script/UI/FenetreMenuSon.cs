@@ -7,14 +7,14 @@ public class FenetreMenuSon : MonoBehaviour
     public void Ouvrir()
     {
         anim.SetBool("EstOuvert", true);
-        ControleurJeu.Instance.controle.actions.FindActionMap("player").Disable();
+        ControleurJeu.Instance.Controle.actions.FindActionMap("player").Disable();
         ControleurJeu.Instance.PauserJeu();
 
     }
     public void Fermer()
     {
         anim.SetBool("EstOuvert", false);
-        ControleurJeu.Instance.controle.actions.FindActionMap("player").Enable();
+        ControleurJeu.Instance.Controle.actions.FindActionMap("player").Enable();
         ControleurJeu.Instance.ReprendreJeu();
     }
 }

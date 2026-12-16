@@ -17,7 +17,7 @@ public class ZoneEnnemi : MonoBehaviour
     public void AjouterEnnemi()
     {
         ennemi++;
-        if (ennemi>= queteDeLaZone.nombreRequis)
+        if (ennemi>= queteDeLaZone.NombreRequis)
         {
             toutEnnemiMort.Invoke();
         }

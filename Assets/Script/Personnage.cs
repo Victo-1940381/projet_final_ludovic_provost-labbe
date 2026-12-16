@@ -59,7 +59,7 @@ public class Personnage : MonoBehaviour
     private EtatPersonnage etatPrecedent;
     private EtatPersonnage etatSuivant;
     [SerializeField,Tooltip("le nombre de vie du personnage")]
-    private float VieMax;
+    private float vieMax;
     private float vie;
     [SerializeField,Tooltip("mort du joueur")]
     private UnityEvent mort;
@@ -67,8 +67,8 @@ public class Personnage : MonoBehaviour
     {
         etatSuivant = new EtatAttente();
         personnageAnim = GetComponent<Animator>();
-        vie = VieMax;
-        barreVie.SetProgression(vie / VieMax);
+        vie = vieMax;
+        barreVie.SetProgression(vie / vieMax);
         rb = GetComponent<Rigidbody>();
     }
     /// <summary>
@@ -165,7 +165,7 @@ public class Personnage : MonoBehaviour
     {
         if (vie <= 0) return;
         vie -= NombreDegat;
-        barreVie.SetProgression(vie / VieMax);
+        barreVie.SetProgression(vie / vieMax);
         if(vie<= 0)
         {
             mort.Invoke();
